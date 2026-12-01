@@ -39,11 +39,19 @@ graph TD
         ZE_Tooling["Static Analyzer & Rules<br/><i>Context Isolation (FW_ISR, FW_DMA)</i>"]
     end
 
+    subgraph GoCloudTier ["🐹 ZeroGo (Cloud, Sidecar & Concurrency Tier)"]
+        ZG_Core["cache • validate • httpclient<br/><i>Sharded Cache • Tag Rules • Middleware Retry</i>"]
+        ZG_Conc["concurrency/* • resilience/* • engine<br/><i>Worker Pool • Pipeline • Circuit • RateLimit</i>"]
+        ZG_Proto["wire • bus<br/><i>ZeroWire Codec • Typed EventBus</i>"]
+    end
+
     %% Flow Connections
     HostTier <--> IpcBridge
     IpcBridge <--> RustRealtimeTier
     RustRealtimeTier <--> WireProtocol
     WireProtocol <--> FirmwareTier
+    GoCloudTier <--> WireProtocol
+    HostTier <--> GoCloudTier
 ```
 
 ---
@@ -86,7 +94,16 @@ graph TD
   - **12 Sovereign `Zero*` Packages**: `ZeroORM`, `ZeroCache`, `ZeroView` (`.zero.php` / HTMX), `ZeroValidate`, `ZeroUtil`, `ZeroAdmin`, `ZeroApi`, `ZeroAudit`, `ZeroExport`, `ZeroQueue`, `ZeroInertia`, `ZeroSocket`.
   - **LES v1 Plugin Security**: Static AST/token security scanner (`php bin/zero plugin:audit --verify-lock`) and SHA-256 `plugins.lock.json` integrity lockfile.
 
-### 2.5 Sovereign Desktop & Edge Application Suite (`ZeroApps`)
+### 2.5 Cloud, Sidecar & Concurrency Tier (`ZeroGo`)
+- **Target Platform**: Cloud Microservices, Edge Sidecars, Network Tooling (`ZProbe`), and Static Single-Binary CLIs (Windows / Linux x64 & ARM64).
+- **Technology Stack**: Pure Go 1.22+ Standard-Library-Only Monorepo (`github.com/kzxl/ZeroGo`, 0 external dependencies).
+- **Core Architecture**:
+  - **Caching (`cache`)**: Sharded generic `Cache[K, V]` with type-optimized `maphash` routing, per-key TTL, and LRU/LFU eviction.
+  - **Concurrency & Resilience (`concurrency/*`, `resilience/*`, `engine`)**: `Pool`/`PoolFunc` worker pools with idle expiry, `parallel`, `pipeline`, `batch`, `fanout`, `errgroup`, `future`, exponential backoff `retry`, `circuit` breaker, `ratelimit`, and task execution `engine`.
+  - **HTTP & Validation (`httpclient`, `validate`)**: Fluent `RoundTripFunc` HTTP client with body-replaying context-aware retry and struct-tag validator with cached regexes.
+  - **Interconnect (`wire`, `bus`)**: Zero-allocation `ZeroWire` binary codec (`CRC16-CCITT` `0x1021`/`0xFFFF` LE + noisy-stream resync matching `ZeroC`) and snapshot-safe typed `EventBus`.
+
+### 2.6 Sovereign Desktop & Edge Application Suite (`ZeroApps`)
 - **Target Platform**: High-Performance Operator & Engineering Workstations (Windows x64 / ARM64) & Linux Edge Hosts.
 - **Technology Stack**: C# .NET 8 / 9 / 10 (WPF & WinForms, `ZeroGraphics`, `ZeroUI`) paired with native Rust crates and pure-Rust `ZeroUI` desktop frontends.
 - **Core Applications**:
