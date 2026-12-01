@@ -33,11 +33,10 @@ graph TD
         Wire["Deterministic Framed Binary Transport<br/><i>[SOF: 0xAA55][Seq][MsgID][Len][Payload][CRC16-CCITT]</i>"]
     end
 
-    subgraph FirmwareTier ["🔧 ZeroEmbedded (Silicon & Firmware Tier)"]
-        ZE_Rust["Rust Safety Island<br/><i>Type-State GPIO, DMA Tokens, Parsers</i>"]
-        ZE_Core["C Compatibility Foundation<br/><i>Memory Pools, Arena, SPSC RingBuffer</i>"]
-        ZE_HAL["Type-safe HAL & Drivers<br/><i>ARM Cortex-M, RISC-V, SVD Codegen</i>"]
-        ZE_Tooling["Clang Analyzer & Rules<br/><i>Context Isolation (FW_ISR, FW_DMA)</i>"]
+    subgraph FirmwareTier ["🔧 ZeroC (Silicon & Firmware Tier)"]
+        ZE_Core["C11 Foundation<br/><i>Memory Pools, Arena, SPSC RingBuffer</i>"]
+        ZE_HAL["HAL & Drivers<br/><i>ARM Cortex-M, RISC-V, SVD Codegen</i>"]
+        ZE_Tooling["Static Analyzer & Rules<br/><i>Context Isolation (FW_ISR, FW_DMA)</i>"]
     end
 
     %% Flow Connections
@@ -73,13 +72,12 @@ graph TD
   - **`zero-dsp`**: 2nd-order Butterworth IIR lowpass filter, $O(1)$ moving average, 1D optimal Kalman filter, Radix-2 FFT vibration defect spectrum analyzer.
   - **`zero-modbus`**: Tableless CRC16, Modbus PDU serialization, Modbus RTU (RS485), and Modbus TCP.
 
-### 2.3 Silicon & Firmware Tier (`ZeroEmbedded`)
+### 2.3 Silicon & Firmware Tier (`ZeroC`)
 - **Target Platform**: Bare-metal Microcontrollers (ARM Cortex-M0+/M3/M4/M7, RISC-V, ESP32, AVR).
-- **Technology Stack**: Hybrid C99/C11 Foundation + Rust Safety Island (`#![no_std]`, Zero GC/VM).
+- **Technology Stack**: Pure C99/C11 Foundation (Zero heap, Zero GC/VM); Rust `#![no_std]` safety primitives (`Pin<MODE>`, `DmaTransfer<BUF>`, `ZerowireFrame`) are unified in `ZeroRust`.
 - **Core Architecture**:
   - **C Foundation Tier**: Fixed-block memory pools with O(1) bitmap double-free protection, linear arenas, bounds-checked `fw_span_t` slices, lock-free SPSC queues with memory barriers.
-  - **Rust Safety Tier**: Type-state GPIO state machines (`Pin<Input>`, `Pin<Output>`), compile-time DMA ownership tokens (`DmaTransfer<BUF>`).
-  - **Tooling & Static Analysis**: Custom Clang-based AST analyzer (`zero_analyzer.py`) verifying execution contexts (`FW_ISR`, `FW_DMA`).
+  - **Tooling & Static Analysis**: Static context analyzer (`zero_analyzer.py`) verifying execution contexts (`FW_ISR`, `FW_DMA`).
 
 ### 2.4 Sovereign Desktop Application Suite (`ZeroApps`)
 - **Target Platform**: High-Performance Operator & Engineering Workstations (Windows x64 / ARM64).
@@ -94,7 +92,7 @@ graph TD
 
 ## 3. Cross-Tier Interconnect: The ZeroWire Protocol
 
-The physical bridge between **ZeroEmbedded** (running on silicon) and **ZeroPlatform** / **ZeroRust** is defined by the **ZeroWire** framing specification:
+The physical bridge between **ZeroC** (running on silicon) and **ZeroPlatform** / **ZeroRust** is defined by the **ZeroWire** framing specification:
 
 ### 3.1 Binary Frame Structure
 ```text

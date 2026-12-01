@@ -1,7 +1,7 @@
 # RFC 001: ZeroLang — Domain-Specific Sovereign Embedded Language (Phase 12)
 
 - **Status**: Draft / Exploratory Architectural Specification
-- **Ecosystem**: ZeroUniverse / ZeroEmbedded
+- **Ecosystem**: ZeroUniverse / ZeroC
 - **Target**: Bare-metal MCUs (ARM Cortex-M0/M3/M4/M7, RISC-V RV32I/E, AVR)
 
 ---
@@ -12,7 +12,7 @@ Embedded systems software currently faces a painful dilemma:
 - **C**: Universal vendor SDK support, maximum performance, but zero memory safety, race conditions, dangling pointers, and unsafe ISR operations.
 - **Rust**: Exceptional safety, but heavy toolchain footprint, complex FFI boundaries with vendor SDKs, and steep learning curve for hardware teams.
 
-**ZeroLang** is conceived as a domain-specific systems language designed specifically for deterministic, resource-constrained microcontroller hardware, compiling directly to LLVM IR while leveraging the already-verified **ZeroEmbedded Core C** and **Rust Safety Crates**.
+**ZeroLang** is conceived as a domain-specific systems language designed specifically for deterministic, resource-constrained microcontroller hardware, compiling directly to LLVM IR while leveraging the already-verified **ZeroC Foundation** and **ZeroRust `#![no_std]` Safety Crates**.
 
 ---
 
@@ -56,4 +56,4 @@ graph LR
 
 ## 4. Relationship with ZeroUniverse
 
-ZeroLang does **not** attempt to reinvent the runtime or HAL from scratch. It directly compiles against the runtime abstractions already perfected in **ZeroEmbedded** (`pool`, `spsc`, `zerowire`, `hal`).
+ZeroLang does **not** attempt to reinvent the runtime or HAL from scratch. It directly compiles against the runtime abstractions already perfected in **ZeroC** (`pool`, `spsc`, `zerowire`, `hal`).

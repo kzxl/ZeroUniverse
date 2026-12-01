@@ -40,14 +40,14 @@ ZeroUniverse decouples deterministic, hard real-time silicon execution and field
                                                    │ SPI / CAN / UART
                                                    ▼
                        ┌────────────────────────────────────────────────────────┐
-                       │               ZeroEmbedded (C / Firmware)              │
-                       │  Bare-Metal MCUs • Type-State HAL • Ultra-Low Latency  │
+                       │                 ZeroC (C11 / Firmware)                 │
+                       │  Bare-Metal MCUs • Zero-Heap Pools • Ultra-Low Latency │
                        └────────────────────────────────────────────────────────┘
 ```
 
 - **Host & Edge Computing Tier (`ZeroPlatform`)**: 100% pure C# industrial PC / SCADA framework (40 autonomous subsystems).
-- **Hard Real-Time Robotics & Fieldbus Tier (`ZeroRust`)**: Sovereign `#![no_std]` Rust suite for sub-millisecond robotics kinematics, CANopen/CiA 402, and edge DSP.
-- **Silicon & Firmware Tier (`ZeroEmbedded`)**: Deterministic `#![no_std]` C + Rust real-time MCU framework.
+- **Hard Real-Time Robotics & Fieldbus Tier (`ZeroRust`)**: Sovereign `#![no_std]` Rust suite for sub-millisecond robotics kinematics, CANopen/CiA 402, Type-State GPIO, DMA tokens, ZeroWire, and edge DSP.
+- **Silicon & Firmware Tier (`ZeroC`)**: Deterministic pure C99/C11 real-time MCU framework.
 - **Sovereign Desktop Application Suite (`ZeroApps`)**: Native high-performance utilities and developer tools (`ZStack`, `ZVision`, `ZShield`, etc.).
 - **Interconnect Protocol (`ZeroWire`)**: Noise-resilient, zero-allocation binary transport.
 
@@ -60,8 +60,8 @@ ZeroUniverse decouples deterministic, hard real-time silicon execution and field
 | Tier | Repository | Tech Stack | Core Capabilities |
 | :--- | :--- | :--- | :--- |
 | **Host & Edge** | **[`kzxl/ZeroPlatform`](https://github.com/kzxl/ZeroPlatform)** | **100% Pure C#**<br/>*(.NET 8.0, 4.6.2, Standard 2.0)* | **40 sovereign subsystems**: HMI/SCADA (`ZeroUI`), Direct3D 11 (`ZeroGraphics`), Cryptography & Cyber-Defense (`ZeroSecurity`), TSDB (`ZeroStorage`), IoT Protocols (`ZeroIoT`), Vector PDF (`ZeroReports`), Acoustics (`ZeroAudioVisual`), 3D Digital Twin (`ZeroTwin3D`), Autonomous AI Agent (`ZeroAgent`), Industrial Fieldbus (`ZeroBus`), Motion & Kinematics (`ZeroMotion`), 3D SLAM (`ZeroScan3D`), etc. |
-| **Real-Time Robotics & Fieldbus** | **[`kzxl/ZeroRust`](https://github.com/kzxl/ZeroRust)** | **Pure Rust**<br/>*(Strictly `#![no_std]`, Zero GC)* | **17 sovereign crates**: `zero-core` (Lock-free SPSC buffer, Q16.16 math), `zero-bus` (CAN 2.0/FD, CANopen CiA 301, CiA 402 Servo Profile), `zero-ethercat` (Industrial Real-Time EtherCAT Master, ESM, CoE, Distributed Clocks), `zero-motion` (SCARA/6-DOF Kinematics, 7-Phase Jerk-Limited S-Curve), `zero-dynamics` (Recursive Newton-Euler RNEA, Mass Matrix, Geometric Jacobian, Sensorless Collision Detection, Impedance Control), `zero-plc` (IEC 61131-3 Deterministic Bytecode VM, Standard FBs, Zero-Downtime Hot-Reload), `zero-hal` (Debouncer, 4x Quadrature Decoder, Step/Dir DDA), `zero-dsp` (Butterworth IIR, Kalman, Radix-2 FFT), `zero-modbus` (RTU/TCP), `zero-dds` (Zero-alloc OMG CDR, ROS 2 standard messages, Micro-XRCE-DDS client), `zero-tinyai` (Int8 quantized forward pass, Conv1D, Anomaly Detection AutoEncoder on MCU), `zero-ipc` (64B aligned SHM bridge to .NET), `zero-vision` (Otsu / Sobel / Connected Component Blobs), `zero-sys` (Linux proc telemetry, systemd args, POSIX permissions), `zero-fastcgi` (Pure Rust FastCGI v1.0 binary framing & PHP-FPM pool config), `zero-caddy` (Caddyfile and JSON vhost builder, admin API HTTP framing), `zero-vfs` (Virtual file system security jail, path traversal prevention, atomic staging rename protocol, zero-alloc MIME engine). |
-| **Silicon & Firmware** | **[`kzxl/ZeroEmbedded`](https://github.com/kzxl/ZeroEmbedded)** | **Hybrid C99/C11 + Rust**<br/>*(Strictly `#![no_std]`, Zero GC/VM)* | Zero-cost memory safety (`fw_span_t`, pool, arena), lockless SPSC queues, Type-State peripheral drivers, DMA ownership tokens, and compile-time ISR context analyzer. |
+| **Real-Time Robotics & Fieldbus** | **[`kzxl/ZeroRust`](https://github.com/kzxl/ZeroRust)** | **Pure Rust**<br/>*(Strictly `#![no_std]`, Zero GC)* | **17 sovereign crates**: `zero-core` (Lock-free SPSC buffer, Q16.16 math, `StaticBuffer`, `SpinLockFlag`, `FwSpan`/`FwStatus`, ZeroWire framing), `zero-bus` (CAN 2.0/FD, CANopen CiA 301, CiA 402 Servo Profile), `zero-ethercat` (Industrial Real-Time EtherCAT Master, ESM, CoE, Distributed Clocks), `zero-motion` (SCARA/6-DOF Kinematics, 7-Phase Jerk-Limited S-Curve), `zero-dynamics` (Recursive Newton-Euler RNEA, Mass Matrix, Geometric Jacobian, Sensorless Collision Detection, Impedance Control), `zero-plc` (IEC 61131-3 Deterministic Bytecode VM, Standard FBs, Zero-Downtime Hot-Reload), `zero-hal` (Debouncer, 4x Quadrature Decoder, Step/Dir DDA, Type-State GPIO, DMA Ownership Tokens), `zero-dsp` (Butterworth IIR, Kalman, Radix-2 FFT), `zero-modbus` (RTU/TCP), `zero-dds` (Zero-alloc OMG CDR, ROS 2 standard messages, Micro-XRCE-DDS client), `zero-tinyai` (Int8 quantized forward pass, Conv1D, Anomaly Detection AutoEncoder on MCU), `zero-ipc` (64B aligned SHM bridge to .NET), `zero-vision` (Otsu / Sobel / Connected Component Blobs), `zero-sys` (Linux proc telemetry, systemd args, POSIX permissions), `zero-fastcgi` (Pure Rust FastCGI v1.0 binary framing & PHP-FPM pool config), `zero-caddy` (Caddyfile and JSON vhost builder, admin API HTTP framing), `zero-vfs` (Virtual file system security jail, path traversal prevention, atomic staging rename protocol, zero-alloc MIME engine). |
+| **Silicon & Firmware** | **[`kzxl/ZeroC`](https://github.com/kzxl/ZeroC)** | **Pure C99/C11**<br/>*(Zero Heap, Zero GC/VM)* | Zero-cost memory safety (`fw_span_t`, O(1) bitmap pool, arena), lockless SPSC queues, ZeroWire, crypto (SHA-256, ChaCha20), DSP filters, NVS/OTA, and compile-time ISR context analyzer. |
 | **Desktop & Edge Apps** | **`ZeroApps`** | **C# .NET & Pure Rust** | Sovereign utilities: `ZClean`, `ZDoc`, **[`ZPanl`](https://github.com/kzxl/ZPanl)** (Sovereign Linux Web Panel for Static/PHP), `ZProbe`, `ZRecover`, `ZShield` (Industrial EDR + UEBA), `ZStack` (Computational Imaging & Focus Stacking Studio), `ZSync`, `ZTalk`, `ZTranslate`, `ZVision`, `ZWall`, and `ZZip`. |
 | **Interconnect** | **`ZeroWire` Protocol** | **Shared C-ABI & C# Engine** | Deterministic binary framing with CRC16-CCITT integrity, sliding-window stream resynchronization, and zero-allocation framing. |
 
@@ -71,7 +71,7 @@ ZeroUniverse decouples deterministic, hard real-time silicon execution and field
 
 - **Host Tier (`ZeroPlatform`)**: 60 FPS oscilloscope waveforms, 10M+ rows virtual SCADA grid, 1.37 bytes/sample TSDB compression, 40 autonomous subsystems with 100% test pass.
 - **Real-Time Tier (`ZeroRust`)**: Sub-microsecond deterministic execution, zero heap allocation on motion hot-paths, 17 crates, 84 unit tests passed (100%), pure `#![no_std]` bare-metal compatibility, sub-microsecond EtherCAT DC sync, $O(N)$ RNEA dynamics, IEC 61131-3 Soft-PLC runtime, Micro-ROS CDR, on-chip TinyAI, Linux native telemetry (`zero-sys`), pure FastCGI v1.0 engine (`zero-fastcgi`), declarative Caddy reverse proxy integration (`zero-caddy`), and safe virtual file system jail (`zero-vfs`).
-- **Firmware Tier (`ZeroEmbedded`)**: 0.946x zero-cost memory abstraction overhead, 20.96 ns/alloc memory pool with double-free protection, 163.5 Million Ops/sec lock-free SPSC queues, 114 unit tests passed (100%).
+- **Firmware Tier (`ZeroC`)**: 0.968x zero-cost memory abstraction overhead, 18.94 ns/alloc memory pool with double-free protection, 297.8 Million Ops/sec lock-free SPSC queues, 8/8 hardened CTest suites passed (100%).
 
 ---
 
@@ -92,11 +92,10 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-### Firmware Development (C + Rust)
+### Firmware Development (C11)
 ```bash
-cd ZeroEmbedded
-cl /nologo /W4 /WX /O2 /I core-c/include core-c/src/*.c tests/test_core_memory.c /Fe:test_hardened.exe
-.\test_hardened.exe
+cd ZeroC
+powershell -ExecutionPolicy Bypass -File scripts/build_and_test.ps1
 ```
 
 ---

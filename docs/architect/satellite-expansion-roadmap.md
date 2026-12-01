@@ -8,7 +8,7 @@
 
 ## 1. Executive Vision & Architectural Rationale
 
-**ZeroUniverse** is architected as a sovereign industrial computing and automation ecosystem. Rather than bloating the core operational tiers (`ZeroPlatform` Host Tier and `ZeroEmbedded` Firmware Tier), domain-specific and enterprise integration capabilities are factored into **Autonomous Satellite Systems** adhering to the **Multi-Repository Satellite Topology**.
+**ZeroUniverse** is architected as a sovereign industrial computing and automation ecosystem. Rather than bloating the core operational tiers (`ZeroPlatform` Host Tier and `ZeroC` Firmware Tier), domain-specific and enterprise integration capabilities are factored into **Autonomous Satellite Systems** adhering to the **Multi-Repository Satellite Topology**.
 
 ### Core Tenets for Satellite Modules:
 1. **Zero External Dependencies**: Every satellite must be implemented in 100% pure language primitives (Pure C# on Host; Pure C99/Rust `#![no_std]` on Firmware) without third-party vendor runtime dependencies.
