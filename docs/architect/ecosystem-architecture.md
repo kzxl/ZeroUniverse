@@ -21,12 +21,12 @@ graph TD
         IPC["Sub-Microsecond Zero-Copy IPC<br/><i>Lock-free SPSC RingBuffer • MMF • Named Pipes</i>"]
     end
 
-    subgraph RustRealtimeTier ["⚡ ZeroRust (Hard Real-Time Robotics & Fieldbus Tier)"]
-        ZR_Core["zero-core<br/><i>#![no_std] SPSC Buffer • Span • Q16.16 Math</i>"]
-        ZR_Bus["zero-bus<br/><i>CAN 2.0/FD • CANopen CiA 301 • CiA 402 Servo FSM</i>"]
-        ZR_Motion["zero-motion<br/><i>SCARA/6-DOF Kinematics • 7-Phase S-Curve Profile</i>"]
-        ZR_Hal["zero-hal / zero-dsp<br/><i>Quadrature 4x • Step/Dir DDA • Butterworth • FFT</i>"]
-        ZR_Modbus["zero-modbus<br/><i>Modbus RTU (RS485) • Modbus TCP</i>"]
+    subgraph RustRealtimeTier ["⚡ ZeroRust (36 Crates Across 5 Domains)"]
+        ZR_Ind["crates/industrial (13)<br/><i>zero-core/concurrency • bus • ethercat • motion • plc • hal/dsp</i>"]
+        ZR_Net["crates/net (10)<br/><i>zero-gateway • sys/caddy/fastcgi/vfs • zconn Remote Desktop</i>"]
+        ZR_Comp["crates/compute (5)<br/><i>zero-simd • zero-compute/ffi • zero-tensor • zero-tinyai</i>"]
+        ZR_Media["crates/media (5)<br/><i>zero-image/ffi (36+ RAW) • photo • vision • graphics-ffi</i>"]
+        ZR_UI["crates/ui (3) — ZeroUI<br/><i>zero-ui-core (taffy + ZTheme) • wgpu 3-pipeline • 40+ controls</i>"]
     end
 
     subgraph WireProtocol ["🔌 ZeroWire Protocol"]
@@ -61,16 +61,15 @@ graph TD
   - **ZeroUI & ZeroPipeline**: 60 FPS real-time SCADA visual canvas, 10M+ row virtual grid, Kahn's DAG execution engine.
   - **ZeroBus, ZeroMotion & ZeroScan3D**: High-level multi-axis fieldbus orchestration, 6-DOF trajectory planning, and 3D point cloud SLAM inspection.
 
-### 2.2 Hard Real-Time Robotics & Fieldbus Tier (`ZeroRust`)
-- **Target Platform**: Embedded Linux (RT-PREEMPT), Industrial Automation PCs, Edge Controllers, Bare-metal Microcontrollers (`thumbv7em`, `riscv32`).
-- **Technology Stack**: Pure Rust 2021 Edition (`#![no_std]` capable, Zero GC, zero dynamic heap allocation on hot-paths).
-- **Core Architecture**:
-  - **`zero-core`**: Cacheline-padded lock-free SPSC ring buffers, zero-copy binary reader/writer spans, Q16.16 fixed-point arithmetic.
-  - **`zero-bus`**: Real-time CAN 2.0 / CAN-FD, CANopen CiA 301 master/slave communication, and CiA 402 Servo Drive Profile (PPM, PVM, CSP state machines).
-  - **`zero-motion`**: SCARA and 6-DOF forward and inverse kinematics solvers, Geometric Jacobians, and 7-phase jerk-limited S-curve motion profile generator.
-  - **`zero-hal`**: Digital I/O debouncing, 4x Quadrature Encoder decoder with Index pulse latching, Step/Dir DDA pulse train generator.
-  - **`zero-dsp`**: 2nd-order Butterworth IIR lowpass filter, $O(1)$ moving average, 1D optimal Kalman filter, Radix-2 FFT vibration defect spectrum analyzer.
-  - **`zero-modbus`**: Tableless CRC16, Modbus PDU serialization, Modbus RTU (RS485), and Modbus TCP.
+### 2.2 Multi-Domain Rust Foundation (`ZeroRust` — 36 Crates / 5 Domains)
+- **Target Platform**: Bare-metal MCUs (`thumbv7em`, `riscv32`), Embedded Linux (RT-PREEMPT), Edge Gateways, and Desktop Workstations (Windows / Linux / macOS).
+- **Technology Stack**: Pure Rust 2021 Edition (`#![no_std]` bare-metal core, Zero GC, C-ABI FFI, `wgpu` + `taffy` + `cosmic-text` GPU UI).
+- **Core Domains**:
+  - **Industrial, Robotics & Control (`crates/industrial/`, 13 crates)**: `zero-core`, `zero-concurrency`, `zero-bus` (CAN/CANopen CiA 301/402), `zero-ethercat`, `zero-motion`, `zero-dynamics`, `zero-plc` (IEC 61131-3), `zero-hal`, `zero-dsp`, `zero-modbus`, `zero-dds`, `zero-ipc`, `zero-d4`.
+  - **Networking, Hosting & Remote Streaming (`crates/net/`, 10 crates)**: `zero-gateway` (L7 proxy), `zero-sys`, `zero-fastcgi`, `zero-caddy`, `zero-vfs`, `zero-capture`, `zero-codec` (`ZeroTile`), `zero-input`, `zero-tunnel`, `zero-zconn`.
+  - **Compute, SIMD & Edge AI (`crates/compute/`, 5 crates)**: `zero-simd`, `zero-compute`, `zero-compute-ffi`, `zero-tensor` (GEMM / FlashAttention), `zero-tinyai` (Int8 Edge AI).
+  - **Media, Vision & Imaging (`crates/media/`, 5 crates)**: `zero-image` (36+ formats + RAW/EXIF), `zero-image-ffi`, `zero-vision`, `zero-photo`, `zero-graphics-ffi`.
+  - **Desktop GPU UI Framework (`crates/ui/`, 3 crates — `ZeroUI`)**: `zero-ui-core` (retained flat-arena `UiTree`, `taffy` Flexbox/Grid/Wrap, `ZTheme` `Density`/state styles/gradients, `.portal()`, `Tween`/`Spring`), `zero-ui-render` (3-pipeline `wgpu` renderer with pixel-edge snapped SDF rects, mipmapped images with in-place handle reuse, Nearest-sampled crisp `2048x2048` R8Unorm glyph pipeline & O(1) ellipsis cache), `zero-ui` (40+ enterprise controls, `ZButton`/`ZCard`/slot builders, `TextInputState` & `TextAreaState`, frameless chrome, AccessKit UIA, 10k virtual DataGrid).
 
 ### 2.3 Silicon & Firmware Tier (`ZeroC`)
 - **Target Platform**: Bare-metal Microcontrollers (ARM Cortex-M0+/M3/M4/M7, RISC-V, ESP32, AVR).
@@ -87,14 +86,14 @@ graph TD
   - **12 Sovereign `Zero*` Packages**: `ZeroORM`, `ZeroCache`, `ZeroView` (`.zero.php` / HTMX), `ZeroValidate`, `ZeroUtil`, `ZeroAdmin`, `ZeroApi`, `ZeroAudit`, `ZeroExport`, `ZeroQueue`, `ZeroInertia`, `ZeroSocket`.
   - **LES v1 Plugin Security**: Static AST/token security scanner (`php bin/zero plugin:audit --verify-lock`) and SHA-256 `plugins.lock.json` integrity lockfile.
 
-### 2.5 Sovereign Desktop Application Suite (`ZeroApps`)
-- **Target Platform**: High-Performance Operator & Engineering Workstations (Windows x64 / ARM64).
-- **Technology Stack**: C# .NET 8 / 9 / 10 WPF & WinForms, Direct3D 11 / Direct2D Hardware Acceleration (`ZeroGraphics`), Sovereign Design Tokens (`ZeroUI`).
+### 2.5 Sovereign Desktop & Edge Application Suite (`ZeroApps`)
+- **Target Platform**: High-Performance Operator & Engineering Workstations (Windows x64 / ARM64) & Linux Edge Hosts.
+- **Technology Stack**: C# .NET 8 / 9 / 10 (WPF & WinForms, `ZeroGraphics`, `ZeroUI`) paired with native Rust crates and pure-Rust `ZeroUI` desktop frontends.
 - **Core Applications**:
-  - **`ZStack`**: High-performance computational photography, focus stacking, macro metrology, and 3D surface depth reconstruction powered by Direct3D 11 compute shaders and SIMD AVX2/512.
-  - **`ZVision`**: Sovereign darktable-grade non-destructive RAW photo development, AI vision tagging, super-resolution upscaling, and face restoration studio.
+  - **`ZStack` & `ZVision` & `ZView`**: Computational focus stacking, RAW photo development, AI vision pipelines, and hardware-accelerated image inspection (`zero-image` / `zero-ui`).
+  - **`ZGate` & `ZPanl` & `ZFlow`**: High-throughput L7 gateway (`zero-gateway`), sovereign Linux web hosting panel (`zero-sys`/`zero-caddy`/`zero-fastcgi`), and automation/workflow studio.
   - **`ZShield`**: Industrial endpoint detection and response (EDR + UEBA) platform with kernel ETW event pipelines and MITRE ATT&CK heuristics.
-  - **`ZClean` & `ZZip`**: Sovereign high-throughput system maintenance, safety file protection, and streaming AES-256-GCM append-mode SFX archives.
+  - **`ZClean`, `ZDoc`, `ZPrint`, `ZProbe`, `ZRecover`, `ZSync`, `ZTalk`, `ZTrain`, `ZTranslate`, `ZUpdate`, `ZWall`, `ZZip`, `Zdf`**: Sovereign workstation utilities and AES-256-GCM streaming SFX tools.
 
 ---
 
