@@ -13,5 +13,6 @@
 # Subsystem repositories are managed independently
 ZeroPlatform/
 ZeroC/
+ZeroPhp/
 ZeroApps/
 ZeroRust/

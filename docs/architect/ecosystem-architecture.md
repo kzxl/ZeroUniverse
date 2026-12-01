@@ -79,7 +79,15 @@ graph TD
   - **C Foundation Tier**: Fixed-block memory pools with O(1) bitmap double-free protection, linear arenas, bounds-checked `fw_span_t` slices, lock-free SPSC queues with memory barriers.
   - **Tooling & Static Analysis**: Static context analyzer (`zero_analyzer.py`) verifying execution contexts (`FW_ISR`, `FW_DMA`).
 
-### 2.4 Sovereign Desktop Application Suite (`ZeroApps`)
+### 2.4 Web & Shared Hosting Tier (`ZeroPhp`)
+- **Target Platform**: Linux Web Servers, Shared Hosting (Apache/LiteSpeed), FrankenPHP/Caddy + PHP-FPM (`ZPanl` / `ZeroRust` `zero-fastcgi`, `zero-caddy`, `zero-vfs`).
+- **Technology Stack**: PHP 8.2+ Zero-Bloat Monorepo (`< 2 MB` runtime memory footprint, Slim 4 + PHP-DI core).
+- **Core Architecture**:
+  - **Platform Runtime (`Zero\Framework\*`)**: HTTP Kernel, Tenant/Migration Manager, CSRF/RBAC/TOTP Security, SEO Schema/Sitemap, Media WebP Optimizer, and Shared Hosting `ReleaseBuilder`.
+  - **12 Sovereign `Zero*` Packages**: `ZeroORM`, `ZeroCache`, `ZeroView` (`.zero.php` / HTMX), `ZeroValidate`, `ZeroUtil`, `ZeroAdmin`, `ZeroApi`, `ZeroAudit`, `ZeroExport`, `ZeroQueue`, `ZeroInertia`, `ZeroSocket`.
+  - **LES v1 Plugin Security**: Static AST/token security scanner (`php bin/zero plugin:audit --verify-lock`) and SHA-256 `plugins.lock.json` integrity lockfile.
+
+### 2.5 Sovereign Desktop Application Suite (`ZeroApps`)
 - **Target Platform**: High-Performance Operator & Engineering Workstations (Windows x64 / ARM64).
 - **Technology Stack**: C# .NET 8 / 9 / 10 WPF & WinForms, Direct3D 11 / Direct2D Hardware Acceleration (`ZeroGraphics`), Sovereign Design Tokens (`ZeroUI`).
 - **Core Applications**:
