@@ -26,7 +26,7 @@ graph TD
         ZR_Net["crates/net (10)<br/><i>zero-gateway • sys/caddy/fastcgi/vfs • zconn Remote Desktop</i>"]
         ZR_Comp["crates/compute (5)<br/><i>zero-simd • zero-compute/ffi • zero-tensor • zero-tinyai</i>"]
         ZR_Media["crates/media (5)<br/><i>zero-image/ffi (36+ RAW) • photo • vision • graphics-ffi</i>"]
-        ZR_UI["crates/ui (3) — ZeroUI<br/><i>zero-ui-core (taffy + ZTheme) • wgpu 3-pipeline • 40+ controls</i>"]
+        ZR_UI["crates/ui (3) — ZeroUI<br/><i>zero-ui-core (taffy + ZTheme + Canvas/Hit) • wgpu 4-pipeline • 45+ controls</i>"]
     end
 
     subgraph WireProtocol ["🔌 ZeroWire Protocol"]
@@ -69,7 +69,7 @@ graph TD
   - **Networking, Hosting & Remote Streaming (`crates/net/`, 10 crates)**: `zero-gateway` (L7 proxy), `zero-sys`, `zero-fastcgi`, `zero-caddy`, `zero-vfs`, `zero-capture`, `zero-codec` (`ZeroTile`), `zero-input`, `zero-tunnel`, `zero-zconn`.
   - **Compute, SIMD & Edge AI (`crates/compute/`, 5 crates)**: `zero-simd`, `zero-compute`, `zero-compute-ffi`, `zero-tensor` (GEMM / FlashAttention), `zero-tinyai` (Int8 Edge AI).
   - **Media, Vision & Imaging (`crates/media/`, 5 crates)**: `zero-image` (36+ formats + RAW/EXIF), `zero-image-ffi`, `zero-vision`, `zero-photo`, `zero-graphics-ffi`.
-  - **Desktop GPU UI Framework (`crates/ui/`, 3 crates — `ZeroUI`)**: `zero-ui-core` (retained flat-arena `UiTree`, `taffy` Flexbox/Grid/Wrap, `ZTheme` `Density`/state styles/gradients, `.portal()`, `Tween`/`Spring`), `zero-ui-render` (3-pipeline `wgpu` renderer with pixel-edge snapped SDF rects, mipmapped images with in-place handle reuse, Nearest-sampled crisp `2048x2048` R8Unorm glyph pipeline & O(1) ellipsis cache), `zero-ui` (40+ enterprise controls, `ZButton`/`ZCard`/slot builders, `TextInputState` & `TextAreaState`, frameless chrome, AccessKit UIA, 10k virtual DataGrid).
+  - **Desktop GPU UI Framework (`crates/ui/`, 3 crates — `ZeroUI`)**: `zero-ui-core` (retained flat-arena `UiTree`, `taffy` Flexbox/Grid/Wrap, `ZTheme` `Density`/state styles/gradients, `CanvasPainter` 2D vector ops, `CustomPaint`/`PaintCtx`, non-rectangular `HitRegion`, `ZWidget` trait, `.portal()`, `Tween`/`Spring`), `zero-ui-render` (4-pipeline `wgpu` renderer with pixel-edge snapped SDF rects, analytical 2D SDF vector canvas pipeline for line/circle/arc/ring/quadratic Bézier/rounded-rect, mipmapped images with in-place handle reuse, Nearest-sampled crisp `2048x2048` R8Unorm glyph pipeline & O(1) ellipsis cache), `zero-ui` (45+ enterprise controls, `ZButton`/`ZCard`/slot builders, `z_canvas`/`z_radial_gauge`/`z_sparkline_auto`/`z_donut_chart`/`z_knob`, `TextInputState` & `TextAreaState`, frameless chrome, AccessKit UIA, 10k virtual DataGrid).
 
 ### 2.3 Silicon & Firmware Tier (`ZeroC`)
 - **Target Platform**: Bare-metal Microcontrollers (ARM Cortex-M0+/M3/M4/M7, RISC-V, ESP32, AVR).
